@@ -8,7 +8,7 @@
    --------------------------------------------------------------------- */
 const CONFIG = {
   suscripcionUrl: "",   // enlace al formulario del servicio de boletines
-  contactoEmail: "uypuentes@gmail.com"     // correo para recibir convocatorias de la comunidad
+  contactoEmail: ""     // correo para recibir convocatorias de la comunidad
 };
 
 /* Portales oficiales que se muestran en la sección "Portales". */
@@ -84,7 +84,7 @@ function renderNext() {
     '<span class="label">Próximo cierre</span>' +
     '<div class="count"><b>' + (n === 0 ? "Hoy" : n) + '</b>' + (n === 0 ? "" : '<span>' + (n === 1 ? "día" : "días") + '</span>') + '</div>' +
     '<h2>' + esc(c.titulo) + '</h2>' +
-    '<p>Cierra el ' + esc(largo(c.cierre)) + '. Para ' + esc(c.para.map(p => PARA_TXT[p].toLowerCase()).join(" y ")) + '.</p>' +
+    '<p>Cierra el ' + esc(largo(c.cierre)) + '. Para ' + esc(c.para.map(p => PARA_TXT[p].charAt(0).toLowerCase() + PARA_TXT[p].slice(1)).join(" y ")) + '.</p>' +
     '<p><a href="#' + c.id + '">Ver detalles</a></p>';
 }
 
@@ -117,12 +117,26 @@ function renderTimeline() {
     const g = grupos.find(g => g.cierre === c.cierre);
     g ? g.items.push(c) : grupos.push({ cierre: c.cierre, items: [c] });
   });
-  grupos.forEach((g, i) => {
+  // Etiquetas en carriles (arriba y abajo, dos niveles) para que no se pisen.
+  const ancho = Math.max(640, $("track").clientWidth || 640);
+  const carriles = [["up", 0], ["down", 0], ["up", 1], ["down", 1], ["up", 2]].map(([lado, nivel]) => ({ lado, nivel, fin: -1e9 }));
+  grupos.forEach(g => {
     const n = diasHasta(g.cierre), x = pos(n), est = g.items[0].est;
-    const align = x < 14 ? "transform:translateX(-10px);text-align:left" : x > 86 ? "transform:translateX(calc(-100% + 10px));text-align:right" : "";
-    const nombres = g.items.map(c => '<a href="#' + c.id + '">' + esc(c.corto || c.titulo.split(" · ")[0]) + '</a>').join("<br>");
+    const nombresTxt = g.items.map(c => c.corto || c.titulo.split(" · ")[0]);
+    const largoMax = Math.max(...nombresTxt.map(t => t.length), 16);
+    const w = (largoMax * 7.2 + 12) / ancho * 100;
+    let ini, fin, align;
+    if (x < 12) { ini = x - 1; fin = ini + w; align = "transform:translateX(-10px);text-align:left"; }
+    else if (x > 88) { fin = x + 1; ini = fin - w; align = "transform:translateX(calc(-100% + 10px));text-align:right"; }
+    else { ini = x - w / 2; fin = x + w / 2; align = ""; }
+    const carril = carriles.find(c => c.fin < ini) || carriles.reduce((a, b) => (a.fin < b.fin ? a : b));
+    carril.fin = fin + 1;
+    const lineas = g.items.length;
+    const offset = carril.nivel * 64;
+    const vert = carril.lado === "up" ? "bottom:" + (162 + offset) + "px" : "top:" + (196 + offset) + "px";
+    const nombres = g.items.map((c, k) => '<a href="#' + c.id + '">' + esc(nombresTxt[k]) + '</a>').join("<br>");
     h += '<div class="mark ' + est + '" style="left:' + x + '%" title="' + esc(g.items.map(c => c.titulo).join(" / ")) + '"></div>';
-    h += '<div class="tag ' + (i % 2 ? "down" : "up") + '" style="left:' + x + '%;' + align + '">' + nombres + '<b>' + esc(corto(fecha(g.cierre))) + ' · ' + esc(diasTxt(n)) + '</b></div>';
+    h += '<div class="tag" style="left:' + x + '%;' + vert + ';' + align + '">' + nombres + '<b>' + esc(corto(fecha(g.cierre))) + ' · ' + esc(diasTxt(n)) + '</b></div>';
   });
   $("track").innerHTML = h;
   $("timeline-range").textContent = "El punto oscuro es hoy · próximos " + span + " días";

@@ -2,24 +2,17 @@
   "actualizado": "2026-11-26",
   "convocatorias": [
     {
-      "titulo": "Erasmus+ KA171 · Movilidad docente con la Universidad de Luxemburgo",
-      "organismo": "Udelar · Servicio de Relaciones Internacionales",
-      "destino": "Luxemburgo",
-      "tipo": "Movilidad docente",
-      "para": ["docentes"],
-      "areas": ["todas"],
-      "resumen": "Estancia de docencia en la Universidad de Luxemburgo, financiada por Erasmus+.",
-      "nota": "La beca no cubre todos los gastos. La documentación se envía en un único PDF a erasmusplus@internacionales.udelar.edu.uy.",
-      "cierre": "2026-11-25",
-      "url": "https://udelar.edu.uy/internacionales/wp-content/uploads/sites/60/2026/10/convocatoria_Programa_Erasmus_movilidad_docente.pdf"
-    },
-    {
       "titulo": "Programa 720 · Contrapartida de Convenios (1.er semestre 2027)",
       "organismo": "Udelar · Servicio de Relaciones Internacionales",
       "destino": "Universidades con convenio vigente",
       "tipo": "Apoyo a la movilidad",
-      "para": ["docentes", "funcionarios"],
-      "areas": ["todas"],
+      "para": [
+        "docentes",
+        "funcionarios"
+      ],
+      "areas": [
+        "todas"
+      ],
       "resumen": "Cofinanciación de movilidades de docentes y funcionarios TAS hacia universidades con las que la Udelar tiene convenio.",
       "nota": "Las facultades envían las solicitudes al SRI hasta el 30 de noviembre. Consultá en tu facultad: el plazo interno puede ser anterior.",
       "cierre": "2026-11-30",
@@ -31,8 +24,12 @@
       "organismo": "Formato Educativo Escuela de Negocios · European University Gasteiz (España)",
       "destino": "En línea (virtual o semipresencial)",
       "tipo": "Maestría",
-      "para": ["egresados"],
-      "areas": ["social"],
+      "para": [
+        "egresados"
+      ],
+      "areas": [
+        "social"
+      ],
       "resumen": "Maestrías de un año, en español y en varias especialidades, con beca parcial. Difundida por el MEC.",
       "nota": "Es un programa privado y pago: la beca cubre solo una parte. Consultá el costo final antes de postular.",
       "cierre": "2026-11-30",
@@ -43,8 +40,12 @@
       "organismo": "Unión Europea · Erasmus+",
       "destino": "Varios países de Europa",
       "tipo": "Maestría",
-      "para": ["egresados"],
-      "areas": ["todas"],
+      "para": [
+        "egresados"
+      ],
+      "areas": [
+        "todas"
+      ],
       "resumen": "Maestrías que se cursan en dos o más universidades europeas. La beca cubre matrícula, viajes y un estipendio mensual.",
       "nota": "Cada programa tiene su plazo. Ejemplos: Euroculture y AMASE (15 de enero de 2027), SpaceMed (21 de enero), EPOG (29 de enero). Confirmalo en la web de cada maestría.",
       "cierreTexto": "Según el programa, entre diciembre y enero",
@@ -55,12 +56,125 @@
       "organismo": "Servicio Alemán de Intercambio Académico (DAAD)",
       "destino": "Alemania",
       "tipo": "Estancia de investigación",
-      "para": ["posgrado", "investigadores"],
-      "areas": ["todas"],
+      "para": [
+        "posgrado",
+        "investigadores"
+      ],
+      "areas": [
+        "todas"
+      ],
       "resumen": "Estancias de 2 a 12 meses para doctorandos y posdoctorados en universidades o centros de investigación alemanes.",
       "nota": "Este cierre es para estancias desde setiembre de 2027. El certificado de idioma onSET es gratuito para postulantes. Consultas: montevideo.udelar@daad-lektorat.de",
       "cierre": "2027-03-11",
       "url": "https://www.gub.uy/ministerio-educacion-cultura/politicas-y-gestion/becas-daad"
+    },
+    {
+      "titulo": "ANII · Becas de posdoctorado nacional (Fondo Caldeyro Barcia)",
+      "corto": "Posdoctorado ANII",
+      "organismo": "Agencia Nacional de Investigación e Innovación (ANII)",
+      "destino": "Uruguay",
+      "tipo": "Posdoctorado",
+      "para": [
+        "investigadores",
+        "egresados"
+      ],
+      "areas": [
+        "todas"
+      ],
+      "resumen": "Beca de hasta 24 meses para un primer posdoctorado dentro de un grupo de investigación nacional, con proyectos que atiendan desafíos del plan PENCTI (trabajo y producción, seguridad, desigualdad).",
+      "nota": "Cierra a las 14:00. Doctorado obtenido desde el 1 de enero de 2023. Postula el grupo, cuyo responsable debe estar en el SNI. ANII paga el 80% de UYU 90.000 por mes y la institución al menos el 20%. Requiere cartas aval.",
+      "cierre": "2026-12-01",
+      "url": "https://anii.org.uy/upcms/files/llamados/documentos/bases-becas-posdoctorados-nacionales-2026.docx.pdf"
+    },
+    {
+      "titulo": "Fundación Ceibal e IDRC · Uso estratégico de datos en la transformación digital educativa",
+      "corto": "Ceibal · datos en educación",
+      "organismo": "Fundación Ceibal e IDRC (difundido por ANII)",
+      "destino": "América Latina y el Caribe",
+      "tipo": "Proyecto de investigación",
+      "para": [
+        "investigadores",
+        "docentes"
+      ],
+      "areas": [
+        "social"
+      ],
+      "resumen": "Fondos para proyectos de investigación aplicada de 6 meses sobre el uso de datos en la transformación digital de la educación, hasta USD 50.000.",
+      "nota": "Cierra a las 14:00. Para equipos de universidades y centros de América Latina y el Caribe no seleccionados en las dos convocatorias anteriores.",
+      "cierre": "2026-12-08",
+      "url": "https://anii.org.uy/upcms/files/llamados/documentos/-final-bases-tde-1-2026-2.pdf.pdf"
+    },
+    {
+      "titulo": "ANII · Fondo Vaz Ferreira para investigadores que inician",
+      "corto": "Fondo Vaz Ferreira",
+      "organismo": "Agencia Nacional de Investigación e Innovación (ANII)",
+      "destino": "Uruguay",
+      "tipo": "Proyecto de investigación",
+      "para": [
+        "investigadores",
+        "posgrado"
+      ],
+      "areas": [
+        "todas"
+      ],
+      "resumen": "Financia primeros proyectos como responsable a investigadores con doctorado reciente o avanzado, hasta UYU 440.000 por 24 meses, en desafíos de ambiente, salud o educación.",
+      "nota": "Cierra a las 14:00. Doctorado posterior al 1 de enero de 2023 o defensa prevista en el primer semestre de 2027. En el SNI, solo nivel Iniciación. Dedicación mínima de 15 horas semanales.",
+      "cierre": "2026-12-16",
+      "url": "https://anii.org.uy/upcms/files/llamados/documentos/bases-fvf-2026.pdf"
+    },
+    {
+      "titulo": "ANII · Sistema Nacional de Investigadores (SNI) 2026",
+      "corto": "SNI 2026",
+      "organismo": "Agencia Nacional de Investigación e Innovación (ANII)",
+      "destino": "Uruguay",
+      "tipo": "Categorización de investigadores",
+      "para": [
+        "investigadores",
+        "docentes"
+      ],
+      "areas": [
+        "todas"
+      ],
+      "resumen": "Convocatoria para ingresar al SNI o renovar la categorización, con incentivo económico, de quienes vencen en 2027.",
+      "nota": "Cierra a las 14:00. Se postula en postulacion.sni.org.uy con el CVUy. ORCID obligatorio.",
+      "cierre": "2026-12-17",
+      "url": "https://anii.org.uy/upcms/files/llamados/documentos/bases-convocatoria-sni-2026-1.pdf"
+    },
+    {
+      "titulo": "Fulbright · Programa Fintech en Estados Unidos",
+      "corto": "Fulbright Fintech",
+      "organismo": "Comisión Fulbright Uruguay",
+      "destino": "Estados Unidos",
+      "tipo": "Capacitación profesional",
+      "para": [
+        "egresados"
+      ],
+      "areas": [
+        "social",
+        "tecnologias"
+      ],
+      "resumen": "Beca de 4 meses, desde agosto de 2027, en una universidad de Estados Unidos para profesionales del sector fintech: ciberseguridad financiera, marcos legales y educación financiera.",
+      "nota": "Requiere inglés muy bueno, título universitario y 2 años de experiencia en el sector. Cubre matrícula hasta USD 14.000, manutención, pasajes y seguro. Obliga a volver 2 años a Uruguay. Las bases se piden por correo desde la página.",
+      "cierre": "2027-02-03",
+      "url": "https://fulbright.org.uy/becas-para-uruguayos/programa-fintech/"
+    },
+    {
+      "titulo": "ANII · Movilidades para jóvenes investigadores en China",
+      "corto": "Movilidad a China",
+      "organismo": "Agencia Nacional de Investigación e Innovación (ANII)",
+      "destino": "China",
+      "tipo": "Estancia de investigación",
+      "para": [
+        "investigadores",
+        "docentes"
+      ],
+      "areas": [
+        "todas"
+      ],
+      "resumen": "Estancias presenciales de 1 a 6 meses en universidades o institutos de China, en el marco del programa de intercambio Uruguay–China. Cubre pasaje, seguro y estipendio.",
+      "nota": "Cierra a las 14:00. Requiere doctorado, edad máxima de 45 años (hombres) o 48 (mujeres), chino o inglés intermedio y carta de la institución anfitriona. Hasta USD 12.000.",
+      "cierre": "2027-02-16",
+      "url": "https://anii.org.uy/upcms/files/llamados/documentos/bases-mov-china-2026.pdf"
     }
   ]
 }

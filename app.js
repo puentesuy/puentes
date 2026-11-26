@@ -8,7 +8,7 @@
    --------------------------------------------------------------------- */
 const CONFIG = {
   suscripcionUrl: "",   // enlace al formulario del servicio de boletines
-  contactoEmail: ""     // correo para recibir convocatorias de la comunidad
+  contactoEmail: "uypuentes@gmail.com"     // correo para recibir convocatorias de la comunidad
 };
 
 /* Portales oficiales que se muestran en la sección "Portales". */

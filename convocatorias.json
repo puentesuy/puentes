@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-26",
+  "actualizado": "2026-11-30",
   "convocatorias": [
     {
       "titulo": "Programa 720 · Contrapartida de Convenios (1.er semestre 2027)",
@@ -157,6 +157,24 @@
       "nota": "Requiere inglés muy bueno, título universitario y 2 años de experiencia en el sector. Cubre matrícula hasta USD 14.000, manutención, pasajes y seguro. Obliga a volver 2 años a Uruguay. Las bases se piden por correo desde la página.",
       "cierre": "2027-02-03",
       "url": "https://fulbright.org.uy/becas-para-uruguayos/programa-fintech/"
+    },
+    {
+      "titulo": "LE STUDIUM · Smart Loire Valley 2027: estancias de investigación en Francia",
+      "corto": "LE STUDIUM Francia",
+      "organismo": "LE STUDIUM Loire Valley Institute for Advanced Studies (difundido por Udelar · SRI)",
+      "destino": "Francia (región Centre-Val de Loire)",
+      "tipo": "Estancia de investigación",
+      "para": [
+        "investigadores",
+        "docentes"
+      ],
+      "areas": [
+        "todas"
+      ],
+      "resumen": "Estancias de 3 a 12 meses en un laboratorio de la región Centre-Val de Loire, para investigadores con experiencia de cualquier disciplina. Incluye alojamiento amueblado, hasta 800 euros para el viaje, apoyo con visado y clases de francés.",
+      "nota": "Cierra a las 17:00 (hora de Francia). Requiere más de 5 años desde el doctorado y el aval de un anfitrión en la región (el programa ayuda a encontrarlo). No incluye salario: hay que mantener el de la institución de origen. Resultados el 15 de junio de 2027; las estancias empiezan desde setiembre de 2027.",
+      "cierre": "2027-02-02",
+      "url": "https://www.lestudium-ias.com/programmes/smart-loire-valley-programme/studium-visiting-researcher"
     },
     {
       "titulo": "ANII · Movilidades para jóvenes investigadores en China",

@@ -278,7 +278,11 @@ function mostrarError() {
 function iniciarPortada() {
   const video = $("hero-video"), boton = $("video-toggle"), barra = document.querySelector(".top"), hero = document.querySelector(".hero");
   // Barra superior transparente mientras está sobre el video
-  const ajustarBarra = () => barra.classList.toggle("sobre-video", hero.getBoundingClientRect().bottom > barra.offsetHeight + 8);
+  // Arriba de todo es transparente; apenas se baja, toma fondo para que los textos no se pisen.
+  const ajustarBarra = () => {
+    barra.classList.toggle("sobre-video", hero.getBoundingClientRect().bottom > barra.offsetHeight + 8);
+    barra.classList.toggle("desplazada", window.scrollY > 8);
+  };
   ajustarBarra();
   window.addEventListener("scroll", ajustarBarra, { passive: true });
   if (!video || !boton) return;

@@ -99,9 +99,15 @@ p { text-wrap: pretty; }
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
   color: var(--ink);
-  transition: background-color .35s, border-color .35s, color .35s;
+  transition: background-color .3s, border-color .3s, color .3s, backdrop-filter .3s;
 }
 .top.sobre-video { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: rgb(255 255 255 / .14); color: var(--on-video); }
+/* Al bajar sobre el video: vidrio oscuro, así el texto que pasa por detrás no se mezcla con el menú */
+.top.sobre-video.desplazada {
+  background: rgb(12 18 22 / .78);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgb(255 255 255 / .1);
+}
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 100%; }
 .brand { display: flex; align-items: center; text-decoration: none; color: inherit; }
 .brand svg { width: 176px; height: 44px; display: block; overflow: visible; }

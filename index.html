@@ -7,7 +7,7 @@
 <meta name="description" content="Becas, movilidades y convocatorias académicas para la comunidad Udelar, reunidas en un solo lugar y con los días que faltan para cada cierre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -16,14 +16,9 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Puentes, inicio">
-      <svg viewBox="0 0 178 42" role="img" aria-hidden="true">
-        <g fill="none" stroke-linecap="round">
-          <path class="rope" d="M4 29 Q88 40 172 29" stroke-width="2.6"/>
-          <path class="rope" d="M4 9 Q22 22 40 9" stroke-width="2.2"/>
-          <path class="tie" d="M10 12.6 V29.8 M16 14.8 V30.5 M22 15.5 V31.1 M28 14.8 V31.7 M34 12.6 V32.2" stroke-width="1.4"/>
-          <path class="post" d="M4 5 V35 M40 5 V36 M172 23 V35" stroke-width="3.2"/>
-        </g>
-        <text x="50" y="27" class="word">Puentes</text>
+      <svg viewBox="0 0 200 50" role="img" aria-hidden="true">
+        <path d="M3 5 Q100 27 197 5 M3 2 V47 M197 2 V47" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <text x="14" y="47" textLength="172" lengthAdjust="spacingAndGlyphs" fill="currentColor" class="word">PUENTES</text>
       </svg>
     </a>
     <nav class="nav" aria-label="Secciones">
@@ -37,11 +32,17 @@
 
 <main id="inicio">
   <section class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="video/portada.jpg">
+        <source src="video/portada-960.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source src="video/portada-1920.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="wrap">
       <div class="hero-grid">
-        <div>
+        <div class="hero-text">
           <p class="kicker" id="updated">Para la comunidad Udelar</p>
-          <h1>Becas, movilidades y convocatorias, <em>antes de que cierren</em>.</h1>
+          <h1>Becas, movilidades y convocatorias, antes de que cierren.</h1>
           <p class="lead">Reunimos en un solo lugar las oportunidades que hoy están repartidas entre la Udelar, ANII, el MEC, la AUCI y programas del exterior. Cada una con su fecha de cierre, a quién está dirigida y el enlace a las bases oficiales.</p>
           <div class="ctas">
             <a class="btn primary" href="#convocatorias">Ver convocatorias</a>
@@ -50,9 +51,13 @@
         </div>
         <aside class="next" id="next" aria-live="polite"><span class="label">Próximo cierre</span><h2>Cargando convocatorias…</h2></aside>
       </div>
+    </div>
+    <button type="button" class="video-toggle" id="video-toggle" aria-pressed="false">Pausar video</button>
+  </section>
 
+  <section class="resumen" aria-label="Resumen de cierres">
+    <div class="wrap">
       <div class="stats" id="stats"></div>
-
       <div class="timeline">
         <div class="timeline-head">
           <h2>Línea de cierres</h2>

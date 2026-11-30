@@ -14,6 +14,7 @@ Puentes es un proyecto independiente. No es un sitio oficial de la Universidad d
 | `estilos.css` | Colores, tipografías y diseño | Al mejorar la estética |
 | `app.js` | Lógica: filtros, días que faltan, línea de cierres. Arriba de todo está `CONFIG` | Al agregar funciones o completar `CONFIG` |
 | `convocatorias.json` | Los datos de las convocatorias | Cada semana |
+| `video/` | Video de portada (versión para computadora y para celular) y su imagen de espera `portada.jpg` | Al cambiar el video |
 
 ## Actualizar las convocatorias
 

@@ -75,13 +75,30 @@ try {
 /* ---------------------------------------------------------------------
    Secciones
    --------------------------------------------------------------------- */
+/* Dibujo de fondo del panel "Próximo cierre": un puente colgante en líneas,
+   con una torre a la derecha y el cable principal que cruza el panel. */
+function puenteColgante() {
+  const TX = 362, TOPE = 40, X0 = 150, Y0 = 424, TABLERO = 448;
+  const k = (Y0 - TOPE) / Math.pow(TX - X0, 2);
+  const cable = x => Y0 - k * Math.pow(x - X0, 2) * (x < X0 ? 0.22 : 1);
+  let d = ""; for (let x = -60; x <= TX; x += 5) d += (d ? "L" : "M") + x + " " + cable(x).toFixed(1);
+  let colgantes = ""; for (let x = -40; x < TX - 6; x += 18) colgantes += "M" + x + " " + cable(x).toFixed(1) + " V" + TABLERO;
+  return '<svg class="hang" viewBox="0 0 400 500" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g fill="none" stroke-linecap="round">' +
+    '<path class="h-hanger" d="' + colgantes + '"/>' +
+    '<path class="h-cable" pathLength="1" d="' + d + '"/>' +
+    '<path class="h-cable2" pathLength="1" d="M' + TX + ' ' + TOPE + ' Q395 ' + (TABLERO - 120) + ' 470 ' + (TABLERO - 20) + '"/>' +
+    '<path class="h-deck" d="M-60 ' + TABLERO + ' H460"/>' +
+    '<path class="h-tower" d="M' + (TX - 9) + ' ' + (TOPE - 20) + ' V520 M' + (TX + 9) + ' ' + (TOPE - 20) + ' V520 M' + (TX - 9) + ' ' + (TOPE + 30) + ' H' + (TX + 9) + ' M' + (TX - 9) + ' ' + (TOPE + 110) + ' H' + (TX + 9) + '"/>' +
+    '</g></svg>';
+}
+
 function renderNext() {
   const con = items.filter(c => c.cierre).sort((a, b) => diasHasta(a.cierre) - diasHasta(b.cierre));
   const el = $("next");
-  if (!con.length) { el.innerHTML = '<span class="label">Próximo cierre</span><h2>No hay cierres con fecha fija por ahora.</h2><p>Mirá todas las convocatorias abiertas más abajo.</p>'; return; }
+  if (!con.length) { el.innerHTML = puenteColgante() + '<span class="label">Próximo cierre</span><h2>No hay cierres con fecha fija por ahora.</h2><p>Mirá todas las convocatorias abiertas más abajo.</p>'; return; }
   const c = con[0], n = diasHasta(c.cierre);
   const mismoDia = con.slice(1).filter(o => o.cierre === c.cierre);
-  el.innerHTML =
+  el.innerHTML = puenteColgante() +
     '<span class="label">Próximo cierre</span>' +
     '<div class="count"><b>' + (n === 0 ? "Hoy" : n) + '</b>' + (n === 0 ? "" : '<span>' + (n === 1 ? "día" : "días") + '</span>') + '</div>' +
     '<h2>' + esc(c.titulo) + '</h2>' +
@@ -249,15 +266,33 @@ function renderBoletin() {
 
 function mostrarError() {
   const msg = "No pudimos cargar las convocatorias. Probá recargar la página en unos segundos.";
-  $("next").innerHTML = '<span class="label">Próximo cierre</span><h2>' + msg + '</h2>';
+  $("next").innerHTML = puenteColgante() + '<span class="label">Próximo cierre</span><h2>' + msg + '</h2>';
   $("list").innerHTML = '<div class="empty">' + msg + '</div>';
   $("resultcount").textContent = "";
   console.error("Puentes: no se pudo leer convocatorias.json. Si estás probando en tu computadora, abrí la carpeta con: python -m http.server");
 }
 
 /* ---------------------------------------------------------------------
+   Video de portada y barra superior
+   --------------------------------------------------------------------- */
+function iniciarPortada() {
+  const video = $("hero-video"), boton = $("video-toggle"), barra = document.querySelector(".top"), hero = document.querySelector(".hero");
+  // Barra superior transparente mientras está sobre el video
+  const ajustarBarra = () => barra.classList.toggle("sobre-video", hero.getBoundingClientRect().bottom > barra.offsetHeight + 8);
+  ajustarBarra();
+  window.addEventListener("scroll", ajustarBarra, { passive: true });
+  if (!video || !boton) return;
+  const pausar = () => { video.pause(); boton.setAttribute("aria-pressed", "true"); boton.textContent = "Reproducir video"; };
+  const reproducir = () => { video.play().catch(() => {}); boton.setAttribute("aria-pressed", "false"); boton.textContent = "Pausar video"; };
+  // Si la persona pidió menos movimiento en su dispositivo, el video queda quieto
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { video.removeAttribute("autoplay"); pausar(); }
+  boton.addEventListener("click", () => (video.paused ? reproducir() : pausar()));
+}
+
+/* ---------------------------------------------------------------------
    Arranque: secciones fijas primero, luego los datos.
    --------------------------------------------------------------------- */
+iniciarPortada();
 chips("f-para", PARA, "para");
 chips("f-area", AREAS, "area");
 chips("f-estado", ESTADOS, "estado");

@@ -8,7 +8,7 @@
    --------------------------------------------------------------------- */
 const CONFIG = {
   suscripcionUrl: "",   // enlace al formulario del servicio de boletines
-  contactoEmail: "uypuentes@gmail.com"     // correo para recibir convocatorias de la comunidad
+  contactoEmail: ""     // correo para recibir convocatorias de la comunidad
 };
 
 /* Portales oficiales que se muestran en la sección "Portales". */
@@ -80,66 +80,102 @@ function renderNext() {
   const el = $("next");
   if (!con.length) { el.innerHTML = '<span class="label">Próximo cierre</span><h2>No hay cierres con fecha fija por ahora.</h2><p>Mirá todas las convocatorias abiertas más abajo.</p>'; return; }
   const c = con[0], n = diasHasta(c.cierre);
+  const mismoDia = con.slice(1).filter(o => o.cierre === c.cierre);
   el.innerHTML =
     '<span class="label">Próximo cierre</span>' +
     '<div class="count"><b>' + (n === 0 ? "Hoy" : n) + '</b>' + (n === 0 ? "" : '<span>' + (n === 1 ? "día" : "días") + '</span>') + '</div>' +
     '<h2>' + esc(c.titulo) + '</h2>' +
     '<p>Cierra el ' + esc(largo(c.cierre)) + '. Para ' + esc(c.para.map(p => PARA_TXT[p].charAt(0).toLowerCase() + PARA_TXT[p].slice(1)).join(" y ")) + '.</p>' +
+    (mismoDia.length ? '<p class="also">' + (n === 0 ? "También cierra hoy: " : "Ese mismo día cierra: ") +
+      mismoDia.map(o => '<a href="#' + o.id + '">' + esc(o.corto || o.titulo.split(" · ")[0]) + '</a>').join(", ") + '</p>' : "") +
     '<p><a href="#' + c.id + '">Ver detalles</a></p>';
 }
 
 function renderStats() {
   const k = e => items.filter(c => c.est === e).length;
+  const p = k("pronto"), a = k("abierta");
   $("stats").innerHTML =
-    '<div class="stat pronto"><b>' + k("pronto") + '</b><span>cierran en 14 días o menos</span></div>' +
-    '<div class="stat abierta"><b>' + k("abierta") + '</b><span>abiertas con más tiempo</span></div>' +
-    '<div class="stat"><b>' + esc(corto(fecha(actualizado))) + '</b><span>última actualización</span></div>';
-  $("updated").textContent = "Para la comunidad Udelar · Actualizado el " + largo(actualizado);
+    '<span class="stat pronto"><i aria-hidden="true"></i><b>' + p + '</b> ' + (p === 1 ? "cierra" : "cierran") + ' en 14 días o menos</span>' +
+    '<span class="stat abierta"><i aria-hidden="true"></i><b>' + a + '</b> ' + (a === 1 ? "abierta" : "abiertas") + ' con más tiempo</span>';
+  $("updated").textContent = "Actualizado el " + largo(actualizado);
   $("foot-updated").textContent = "Información relevada el " + largo(actualizado) + ". Verificá siempre en la fuente oficial.";
 }
 
+/* La línea de cierres se dibuja como un puente colgante: hoy está en el
+   pilar de la izquierda y cada cierre es un punto sobre el tablero. */
 function renderTimeline() {
   const con = items.filter(c => c.cierre);
   const maxN = Math.max(30, ...con.map(c => diasHasta(c.cierre)));
   const span = Math.ceil((maxN + 10) / 30) * 30;
   const t0 = hoy();
-  const pos = n => (n / span) * 96 + 2;
-  let h = '<div class="rail"></div>';
+  const pos = n => (n / span) * 96 + 2;              // % horizontal
+  const H = 460, BORDE = 234, COMBA = 34;              // alto, altura del tablero en los pilares, cuánto cuelga
+  const curva = (x, alto, comba) => alto + comba * (1 - Math.pow((x - 50) / 49, 2));
+  const tablero = x => curva(x, BORDE, COMBA);
+  const baranda = x => curva(x, BORDE - 44, COMBA - 10);
+  const linea = (f, d) => { let s = ""; for (let x = 1; x <= 99; x += 0.5) s += (s ? "L" : "M") + (x * 10).toFixed(1) + " " + (f(x) + d).toFixed(1); return s; };
+
+  // Dibujo del puente (SVG que se estira al ancho disponible)
+  let svg = '<svg class="bridge" viewBox="0 0 1000 ' + H + '" preserveAspectRatio="none" style="height:' + H + 'px" aria-hidden="true">';
+  svg += '<line class="ground" x1="0" y1="' + (BORDE + 22) + '" x2="12" y2="' + (BORDE + 22) + '"/><line class="ground" x1="988" y1="' + (BORDE + 22) + '" x2="1000" y2="' + (BORDE + 22) + '"/>';
+  for (let x = 2.5; x < 98; x += 3) svg += '<line class="tie" x1="' + x * 10 + '" y1="' + baranda(x) + '" x2="' + x * 10 + '" y2="' + (tablero(x) - 4) + '"/>';
+  for (let x = 1.6; x < 98.6; x += 0.9) svg += '<line class="plank" x1="' + x * 10 + '" y1="' + (tablero(x) - 4) + '" x2="' + x * 10 + '" y2="' + (tablero(x) + 4) + '"/>';
+  svg += '<path class="rail draw" pathLength="1" d="' + linea(baranda, 0) + '"/>';
+  svg += '<path class="deck draw" pathLength="1" d="' + linea(tablero, -4) + '"/>';
+  svg += '<path class="deck draw" pathLength="1" d="' + linea(tablero, 4) + '"/>';
+  svg += '<line class="post" x1="10" y1="' + (BORDE - 58) + '" x2="10" y2="' + (BORDE + 22) + '"/><line class="post" x1="990" y1="' + (BORDE - 58) + '" x2="990" y2="' + (BORDE + 22) + '"/>';
+  svg += '</svg>';
+
+  let h = svg;
   for (let m = 1; m <= 12; m++) {
     const d = new Date(t0.getFullYear(), t0.getMonth() + m, 1);
     const n = Math.round((d - t0) / DIA);
     if (n > span) break;
-    h += '<div class="tick" style="left:' + pos(n) + '%"><span>' + esc(fmtMes.format(d).replace(".", "")) + '</span></div>';
+    const x = pos(n);
+    if (x > 95) break;
+    if (con.some(c => Math.abs(pos(diasHasta(c.cierre)) - x) < 2.2)) continue;   // no tapar un cierre
+    h += '<div class="month" style="left:' + x + '%;top:' + (tablero(x) + 10) + 'px">' + esc(fmtMes.format(d).replace(".", "")) + '</div>';
   }
-  h += '<div class="mark today" style="left:' + pos(0) + '%" title="Hoy"></div>';
+
   const grupos = [];
   con.sort((a, b) => diasHasta(a.cierre) - diasHasta(b.cierre)).forEach(c => {
     const g = grupos.find(g => g.cierre === c.cierre);
     g ? g.items.push(c) : grupos.push({ cierre: c.cierre, items: [c] });
   });
   // Etiquetas en carriles (arriba y abajo, dos niveles) para que no se pisen.
-  const ancho = Math.max(640, $("track").clientWidth || 640);
-  const carriles = [["up", 0], ["down", 0], ["up", 1], ["down", 1], ["up", 2]].map(([lado, nivel]) => ({ lado, nivel, fin: -1e9 }));
+  const ancho = Math.max(680, $("track").clientWidth || 680);
+  let fondo = BORDE + COMBA + 40;                       // hasta dónde llega lo dibujado
+  const carriles = [["up", 0], ["down", 0], ["up", 1], ["down", 1], ["up", 2], ["down", 2]].map(([lado, nivel]) => ({ lado, nivel, fin: -1e9 }));
   grupos.forEach(g => {
-    const n = diasHasta(g.cierre), x = pos(n), est = g.items[0].est;
+    const n = diasHasta(g.cierre), x = pos(n), y = tablero(x), est = g.items[0].est;
     const nombresTxt = g.items.map(c => c.corto || c.titulo.split(" · ")[0]);
     const largoMax = Math.max(...nombresTxt.map(t => t.length), 16);
-    const w = (largoMax * 7.2 + 12) / ancho * 100;
-    let ini, fin, align;
-    if (x < 12) { ini = x - 1; fin = ini + w; align = "transform:translateX(-10px);text-align:left"; }
-    else if (x > 88) { fin = x + 1; ini = fin - w; align = "transform:translateX(calc(-100% + 10px));text-align:right"; }
-    else { ini = x - w / 2; fin = x + w / 2; align = ""; }
+    const w = (largoMax * 7.4 + 16) / ancho * 100;
+    let ini, fin, tx, alin;
+    if (x < 12) { ini = x - 1; fin = ini + w; tx = "-14px"; alin = "left"; }
+    else if (x > 88) { fin = x + 1; ini = fin - w; tx = "calc(-100% + 14px)"; alin = "right"; }
+    else { ini = x - w / 2; fin = x + w / 2; tx = "-50%"; alin = "center"; }
     const carril = carriles.find(c => c.fin < ini) || carriles.reduce((a, b) => (a.fin < b.fin ? a : b));
     carril.fin = fin + 1;
-    const lineas = g.items.length;
-    const offset = carril.nivel * 64;
-    const vert = carril.lado === "up" ? "bottom:" + (162 + offset) + "px" : "top:" + (196 + offset) + "px";
+    const offset = carril.nivel * 62;
+    let vert, leadTop, leadH;
+    if (carril.lado === "up") {
+      const base = y - 58 - offset;                       // borde inferior de la etiqueta
+      vert = "top:" + base + "px"; leadTop = base; leadH = y - 9 - base;
+    } else {
+      const top = y + 34 + offset;
+      vert = "top:" + top + "px"; leadTop = y + 9; leadH = top - y - 9;
+      fondo = Math.max(fondo, top + 20 + g.items.length * 18);
+    }
     const nombres = g.items.map((c, k) => '<a href="#' + c.id + '">' + esc(nombresTxt[k]) + '</a>').join("<br>");
-    h += '<div class="mark ' + est + '" style="left:' + x + '%" title="' + esc(g.items.map(c => c.titulo).join(" / ")) + '"></div>';
-    h += '<div class="tag" style="left:' + x + '%;' + vert + ';' + align + '">' + nombres + '<b>' + esc(corto(fecha(g.cierre))) + ' · ' + esc(diasTxt(n)) + '</b></div>';
+    h += '<div class="lead" style="left:' + x + '%;top:' + leadTop + 'px;height:' + leadH + 'px"></div>';
+    h += '<div class="mark ' + est + '" style="left:' + x + '%;top:' + y + 'px" title="' + esc(g.items.map(c => c.titulo).join(" / ")) + '"></div>';
+    const align = "text-align:" + alin + ";transform:translate(" + tx + "," + (carril.lado === "up" ? "-100%" : "0") + ")";
+    h += '<div class="tag ' + est + '" style="left:' + x + '%;' + vert + ';' + align + '">' + nombres + '<b>' + esc(corto(fecha(g.cierre))) + ', ' + esc(n === 0 ? "cierra hoy" : "en " + diasTxt(n)) + '</b></div>';
   });
   $("track").innerHTML = h;
-  $("timeline-range").textContent = "El punto oscuro es hoy · próximos " + span + " días";
+  $("track").style.height = Math.min(H, fondo + 16) + "px";
+  $("timeline-range").textContent = "El pilar de la izquierda es hoy; el de la derecha, dentro de " + span + " días";
 }
 
 function chips(id, opts, key) {

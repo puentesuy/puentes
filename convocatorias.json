@@ -1,40 +1,6 @@
 {
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-12-04",
   "convocatorias": [
-    {
-      "titulo": "Programa 720 · Contrapartida de Convenios (1.er semestre 2027)",
-      "organismo": "Udelar · Servicio de Relaciones Internacionales",
-      "destino": "Universidades con convenio vigente",
-      "tipo": "Apoyo a la movilidad",
-      "para": [
-        "docentes",
-        "funcionarios"
-      ],
-      "areas": [
-        "todas"
-      ],
-      "resumen": "Cofinanciación de movilidades de docentes y funcionarios TAS hacia universidades con las que la Udelar tiene convenio.",
-      "nota": "Las facultades envían las solicitudes al SRI hasta el 30 de noviembre. Consultá en tu facultad: el plazo interno puede ser anterior.",
-      "cierre": "2026-11-30",
-      "url": "https://udelar.edu.uy/internacionales/wp-content/uploads/sites/60/2026/11/convocatoria_Programa-720-contrapartida-de-convenios_1er-semestre_2027-2-1.pdf"
-    },
-    {
-      "titulo": "Becas parciales para maestrías virtuales · Formato Educativo y EUNEIZ",
-      "corto": "Maestrías virtuales",
-      "organismo": "Formato Educativo Escuela de Negocios · European University Gasteiz (España)",
-      "destino": "En línea (virtual o semipresencial)",
-      "tipo": "Maestría",
-      "para": [
-        "egresados"
-      ],
-      "areas": [
-        "social"
-      ],
-      "resumen": "Maestrías de un año, en español y en varias especialidades, con beca parcial. Difundida por el MEC.",
-      "nota": "Es un programa privado y pago: la beca cubre solo una parte. Consultá el costo final antes de postular.",
-      "cierre": "2026-11-30",
-      "url": "https://www.gub.uy/ministerio-educacion-cultura/politicas-y-gestion/becas-oportunidades-formacion-exterior"
-    },
     {
       "titulo": "Erasmus Mundus · Maestrías conjuntas en Europa (ingreso 2027)",
       "organismo": "Unión Europea · Erasmus+",
@@ -67,24 +33,6 @@
       "nota": "Este cierre es para estancias desde setiembre de 2027. El certificado de idioma onSET es gratuito para postulantes. Consultas: montevideo.udelar@daad-lektorat.de",
       "cierre": "2027-03-11",
       "url": "https://www.gub.uy/ministerio-educacion-cultura/politicas-y-gestion/becas-daad"
-    },
-    {
-      "titulo": "ANII · Becas de posdoctorado nacional (Fondo Caldeyro Barcia)",
-      "corto": "Posdoctorado ANII",
-      "organismo": "Agencia Nacional de Investigación e Innovación (ANII)",
-      "destino": "Uruguay",
-      "tipo": "Posdoctorado",
-      "para": [
-        "investigadores",
-        "egresados"
-      ],
-      "areas": [
-        "todas"
-      ],
-      "resumen": "Beca de hasta 24 meses para un primer posdoctorado dentro de un grupo de investigación nacional, con proyectos que atiendan desafíos del plan PENCTI (trabajo y producción, seguridad, desigualdad).",
-      "nota": "Cierra a las 14:00. Doctorado obtenido desde el 1 de enero de 2023. Postula el grupo, cuyo responsable debe estar en el SNI. ANII paga el 80% de UYU 90.000 por mes y la institución al menos el 20%. Requiere cartas aval.",
-      "cierre": "2026-12-01",
-      "url": "https://anii.org.uy/upcms/files/llamados/documentos/bases-becas-posdoctorados-nacionales-2026.docx.pdf"
     },
     {
       "titulo": "Fundación Ceibal e IDRC · Uso estratégico de datos en la transformación digital educativa",
@@ -193,6 +141,59 @@
       "nota": "Cierra a las 14:00. Requiere doctorado, edad máxima de 45 años (hombres) o 48 (mujeres), chino o inglés intermedio y carta de la institución anfitriona. Hasta USD 12.000.",
       "cierre": "2027-02-16",
       "url": "https://anii.org.uy/upcms/files/llamados/documentos/bases-mov-china-2026.pdf"
+    },
+    {
+      "titulo": "Fondo de Solidaridad · Becas de apoyo económico 2027",
+      "corto": "Becas Fondo de Solidaridad",
+      "organismo": "Fondo de Solidaridad",
+      "destino": "Uruguay",
+      "tipo": "Beca de apoyo económico",
+      "para": [
+        "grado"
+      ],
+      "areas": [
+        "todas"
+      ],
+      "resumen": "Beca mensual para estudiantes de Udelar, UTEC y UTU terciaria de hogares sin recursos suficientes, renovable cada año mientras se cumplan los requisitos.",
+      "nota": "Inscripción en línea del 1 de noviembre de 2026 al 28 de febrero de 2027, desde una computadora y con identidad digital. Piden comprobantes de ingresos de todo el hogar. Monto estimado para 2027: unos UYU 14.400 por mes.",
+      "cierre": "2027-02-28",
+      "url": "https://becas.fondodesolidaridad.edu.uy/inscripciones/"
+    },
+    {
+      "titulo": "CSIC Udelar · Fortalecimiento del equipamiento de investigación 2027",
+      "corto": "Equipamiento CSIC",
+      "organismo": "Udelar · Comisión Sectorial de Investigación Científica (CSIC)",
+      "destino": "Uruguay",
+      "tipo": "Fondo de equipamiento",
+      "para": [
+        "investigadores",
+        "docentes"
+      ],
+      "areas": [
+        "todas"
+      ],
+      "resumen": "Financia compra, actualización, reparación o calibración de equipos y software de investigación para grupos de la Udelar, en cuatro categorías (incluye una para grupos de trayectoria emergente).",
+      "nota": "Cierre interno el 2 de marzo de 2027; la CSIC anunciará los demás plazos. Se postula por SIGEVA y cada servicio o CENUR prioriza hasta cuatro propuestas.",
+      "cierre": "2027-03-02",
+      "url": "https://investigacion.udelar.edu.uy/wp-content/uploads/2026/11/Bases-Programa_Equipamiento.pdf"
+    },
+    {
+      "titulo": "PEDECIBA · Promoción de actividades en todo el territorio 2027",
+      "corto": "PEDECIBA en el territorio",
+      "organismo": "Programa de Desarrollo de las Ciencias Básicas (PEDECIBA)",
+      "destino": "Uruguay",
+      "tipo": "Apoyo a movilidad nacional",
+      "para": [
+        "posgrado",
+        "investigadores"
+      ],
+      "areas": [
+        "tecnologias"
+      ],
+      "resumen": "Cubre traslado, alojamiento y comidas para actividades académicas de PEDECIBA a más de 50 km del lugar de trabajo: cursos y talleres en el interior (hasta UYU 70.000) o participación de estudiantes (hasta UYU 20.000, o 25.000 para viajes largos).",
+      "nota": "Postulación abierta desde el 1 de diciembre de 2026, sin fecha de cierre fija. Actividades entre el 1 de enero de 2027 y el 30 de junio de 2028. Los estudiantes necesitan aval del orientador y del Consejo Científico del Área; hasta 3 apoyos por año.",
+      "cierreTexto": "Postulación continua, sin fecha de cierre fija",
+      "url": "https://www.pedeciba.edu.uy/admin/uploads/estatico/Central/Llamados/2027_Llamado%20para%20la%20Promocion%20de%20Actividades%20en%20todo%20el%20Territorio-V3_final.pdf"
     }
   ]
 }

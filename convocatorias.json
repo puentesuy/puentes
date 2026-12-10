@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-04",
+  "actualizado": "2026-12-10",
   "convocatorias": [
     {
       "titulo": "Erasmus Mundus · Maestrías conjuntas en Europa (ingreso 2027)",
@@ -33,24 +33,6 @@
       "nota": "Este cierre es para estancias desde setiembre de 2027. El certificado de idioma onSET es gratuito para postulantes. Consultas: montevideo.udelar@daad-lektorat.de",
       "cierre": "2027-03-11",
       "url": "https://www.gub.uy/ministerio-educacion-cultura/politicas-y-gestion/becas-daad"
-    },
-    {
-      "titulo": "Fundación Ceibal e IDRC · Uso estratégico de datos en la transformación digital educativa",
-      "corto": "Ceibal · datos en educación",
-      "organismo": "Fundación Ceibal e IDRC (difundido por ANII)",
-      "destino": "América Latina y el Caribe",
-      "tipo": "Proyecto de investigación",
-      "para": [
-        "investigadores",
-        "docentes"
-      ],
-      "areas": [
-        "social"
-      ],
-      "resumen": "Fondos para proyectos de investigación aplicada de 6 meses sobre el uso de datos en la transformación digital de la educación, hasta USD 50.000.",
-      "nota": "Cierra a las 14:00. Para equipos de universidades y centros de América Latina y el Caribe no seleccionados en las dos convocatorias anteriores.",
-      "cierre": "2026-12-08",
-      "url": "https://anii.org.uy/upcms/files/llamados/documentos/-final-bases-tde-1-2026-2.pdf.pdf"
     },
     {
       "titulo": "ANII · Fondo Vaz Ferreira para investigadores que inician",
@@ -194,6 +176,42 @@
       "nota": "Postulación abierta desde el 1 de diciembre de 2026, sin fecha de cierre fija. Actividades entre el 1 de enero de 2027 y el 30 de junio de 2028. Los estudiantes necesitan aval del orientador y del Consejo Científico del Área; hasta 3 apoyos por año.",
       "cierreTexto": "Postulación continua, sin fecha de cierre fija",
       "url": "https://www.pedeciba.edu.uy/admin/uploads/estatico/Central/Llamados/2027_Llamado%20para%20la%20Promocion%20de%20Actividades%20en%20todo%20el%20Territorio-V3_final.pdf"
+    },
+    {
+      "titulo": "Collegium de Lyon · Fellowship H2O'Lyon en ciencias del agua 2027-2028",
+      "organismo": "Collegium de Lyon · H2O'Lyon",
+      "destino": "Francia",
+      "tipo": "Estancia de investigación",
+      "para": [
+        "docentes",
+        "investigadores"
+      ],
+      "areas": [
+        "tecnologias"
+      ],
+      "resumen": "Residencia de 5 a 10 meses (setiembre 2027 a junio 2028) en Lyon para investigar temas de agua dulce junto a un laboratorio socio de H2O'Lyon. Incluye apartamento, estipendio de 1.100 € por mes y gastos de viaje.",
+      "nota": "Requiere cargo de profesor o equivalente en una institución fuera de Francia y afinidad con un laboratorio de H2O'Lyon. Se postula por correo a h2olyon@univ-lyon1.fr con el formulario (DOCX en la página) y el CV. Entrevistas el 13/1/2027.",
+      "cierre": "2026-12-18",
+      "corto": "H2O'Lyon Francia",
+      "url": "https://collegium.universite-lyon.fr/2027-2028-h2o-lyon-water-science-collegium-fellowship-424624.kjsp?RH=1531728614395"
+    },
+    {
+      "titulo": "Collegium de Lyon · Fellowship Inria en ciencias digitales 2027-2028",
+      "organismo": "Collegium de Lyon · Inria",
+      "destino": "Francia",
+      "tipo": "Estancia de investigación",
+      "para": [
+        "docentes",
+        "investigadores"
+      ],
+      "areas": [
+        "tecnologias"
+      ],
+      "resumen": "Residencia de 5 a 10 meses (setiembre a junio) en Lyon para un proyecto en ciencia y tecnología digital con un equipo Inria de Lyon-Saint-Étienne. Incluye apartamento y cubre gastos de movilidad.",
+      "nota": "Requiere cargo de profesor o equivalente fuera de Francia, carta de apoyo del equipo Inria anfitrión y carta de la institución de origen que confirme el vínculo durante la estancia. Se postula por correo a comi-lys@inria.fr.",
+      "cierre": "2027-01-29",
+      "corto": "Inria Lyon",
+      "url": "https://collegium.universite-lyon.fr/medias/fichier/2027-call-for-applications_1790151244136-pdf?ID_FICHE=160169"
     }
   ]
 }

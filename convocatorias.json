@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-10",
+  "actualizado": "2026-12-17",
   "convocatorias": [
     {
       "titulo": "Erasmus Mundus · Maestrías conjuntas en Europa (ingreso 2027)",
@@ -33,24 +33,6 @@
       "nota": "Este cierre es para estancias desde setiembre de 2027. El certificado de idioma onSET es gratuito para postulantes. Consultas: montevideo.udelar@daad-lektorat.de",
       "cierre": "2027-03-11",
       "url": "https://www.gub.uy/ministerio-educacion-cultura/politicas-y-gestion/becas-daad"
-    },
-    {
-      "titulo": "ANII · Fondo Vaz Ferreira para investigadores que inician",
-      "corto": "Fondo Vaz Ferreira",
-      "organismo": "Agencia Nacional de Investigación e Innovación (ANII)",
-      "destino": "Uruguay",
-      "tipo": "Proyecto de investigación",
-      "para": [
-        "investigadores",
-        "posgrado"
-      ],
-      "areas": [
-        "todas"
-      ],
-      "resumen": "Financia primeros proyectos como responsable a investigadores con doctorado reciente o avanzado, hasta UYU 440.000 por 24 meses, en desafíos de ambiente, salud o educación.",
-      "nota": "Cierra a las 14:00. Doctorado posterior al 1 de enero de 2023 o defensa prevista en el primer semestre de 2027. En el SNI, solo nivel Iniciación. Dedicación mínima de 15 horas semanales.",
-      "cierre": "2026-12-16",
-      "url": "https://anii.org.uy/upcms/files/llamados/documentos/bases-fvf-2026.pdf"
     },
     {
       "titulo": "ANII · Sistema Nacional de Investigadores (SNI) 2026",
@@ -212,6 +194,60 @@
       "cierre": "2027-01-29",
       "corto": "Inria Lyon",
       "url": "https://collegium.universite-lyon.fr/medias/fichier/2027-call-for-applications_1790151244136-pdf?ID_FICHE=160169"
+    },
+    {
+      "titulo": "ANII · Becas de maestría en el exterior",
+      "corto": "Maestrías ANII",
+      "organismo": "Agencia Nacional de Investigación e Innovación (ANII)",
+      "destino": "Alemania, Argentina, Australia, Brasil, Canadá, Chile, Francia, Reino Unido o Suecia",
+      "tipo": "Maestría",
+      "para": [
+        "egresados"
+      ],
+      "areas": [
+        "todas"
+      ],
+      "resumen": "Beca de hasta 24 meses y hasta USD 50.000 para cursar una maestría en universidades con convenio con ANII. Cubre estadía mensual (USD 1.200 en Latinoamérica, USD 1.500 en el resto del mundo), matrícula, pasaje y seguro.",
+      "nota": "Cierra a las 14:00. Solo programas dentro de los convenios del llamado y vinculados a un desafío nacional del PENCTI. Hay que estar inscripto en la maestría; la aceptación definitiva se acredita al firmar el contrato. Se prioriza a menores de 38 años. Obliga a volver a Uruguay por un período igual al de la beca. No cubre MBA.",
+      "cierre": "2027-03-09",
+      "url": "https://anii.org.uy/upcms/files/llamados/documentos/bases-posgrados-en-el-exterior-2026.pdf"
+    },
+    {
+      "titulo": "ANII · Becas de doctorado en el exterior",
+      "corto": "Doctorados ANII",
+      "organismo": "Agencia Nacional de Investigación e Innovación (ANII)",
+      "destino": "Cualquier país (con o sin convenio)",
+      "tipo": "Doctorado",
+      "para": [
+        "egresados",
+        "posgrado",
+        "docentes"
+      ],
+      "areas": [
+        "todas"
+      ],
+      "resumen": "Beca de hasta 36 meses y hasta USD 80.000 para un doctorado completo en el exterior o en modalidad sándwich con Uruguay. Cubre estadía mensual (USD 1.200 en Latinoamérica, USD 1.500 en el resto del mundo), matrícula, pasajes y seguro.",
+      "nota": "Cierra a las 14:00. Se puede postular con un programa propio o dentro de los convenios de ANII. El proyecto debe abordar un desafío nacional del PENCTI. Se prefiere la modalidad sándwich, que exige co-orientador en Uruguay, y se prioriza a menores de 38 años. Obliga a volver a Uruguay por un período igual al de la beca.",
+      "cierre": "2027-03-09",
+      "url": "https://anii.org.uy/upcms/files/llamados/documentos/1797347753_bases-posgrados-en-el-exterior-2026.pdf"
+    },
+    {
+      "titulo": "ANII · Programa de Equipamiento Científico 2026",
+      "corto": "Equipamiento ANII",
+      "organismo": "Agencia Nacional de Investigación e Innovación (ANII)",
+      "destino": "Uruguay",
+      "tipo": "Fondo de equipamiento",
+      "para": [
+        "investigadores",
+        "docentes"
+      ],
+      "areas": [
+        "todas"
+      ],
+      "resumen": "Subsidio de hasta el 80% del costo, con tope de USD 400.000, para que instituciones públicas o privadas sin fines de lucro compren o actualicen equipamiento científico.",
+      "nota": "Cierra a las 14:00. Postula la institución, que aporta al menos 20% en efectivo. Equipos desde USD 50.000. La unidad de investigación debe estar adherida al Registro de Equipamiento Científico. Una sola propuesta por responsable.",
+      "cierre": "2027-03-18",
+      "url": "https://anii.org.uy/upcms/files/llamados/documentos/bases-pec-2026-vf-web-1-.pdf"
     }
   ]
 }
